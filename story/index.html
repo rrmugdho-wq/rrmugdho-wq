@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choto Nodir Golpo — An Animated Story</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Georgia,serif;background:#0b2e2a;color:#fff;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+  h1{margin:24px 0 4px;font-size:28px}
+  p.sub{opacity:.8;margin-bottom:16px;font-style:italic}
+  .stage{position:relative;width:min(92vw,820px);aspect-ratio:16/9;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);background:linear-gradient(#aee3f5,#e8f9ff 55%,#bfe8c9)}
+  .sun{position:absolute;top:8%;left:8%;width:64px;height:64px;border-radius:50%;background:#ffd93d;box-shadow:0 0 40px #ffd93d;animation:sunrise 24s linear infinite}
+  @keyframes sunrise{0%{transform:translate(0,40px)}50%{transform:translate(300px,-10px)}100%{transform:translate(560px,50px);background:#ff8c42}}
+  .cloud{position:absolute;width:120px;height:36px;background:#fff;border-radius:30px;opacity:.9;animation:drift 18s linear infinite}
+  .cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+  .cloud:before{width:52px;height:52px;top:-26px;left:18px}.cloud:after{width:38px;height:38px;top:-18px;right:16px}
+  @keyframes drift{from{left:-140px}to{left:105%}}
+  .hill{position:absolute;bottom:22%;width:70%;height:34%;background:#5dbb7a;border-radius:50%}
+  .hill.a{left:-18%}.hill.b{right:-18%;background:#43a866}
+  .river{position:absolute;bottom:0;left:0;width:100%;height:24%;background:linear-gradient(#4db8e8,#1e7fb8);overflow:hidden}
+  .river:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 40px,rgba(255,255,255,.35) 40px 46px);animation:flow 2.4s linear infinite}
+  @keyframes flow{from{transform:translateX(0)}to{transform:translateX(46px)}}
+  .tree{position:absolute;bottom:20%;left:12%;font-size:74px;animation:sway 3s ease-in-out infinite;transform-origin:bottom center}
+  @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+  .bird{position:absolute;font-size:26px;animation:fly 12s linear infinite}
+  @keyframes fly{0%{left:-40px;top:22%}50%{top:12%}100%{left:105%;top:20%}}
+  .fish{position:absolute;bottom:8%;font-size:30px;animation:swim 9s linear infinite}
+  @keyframes swim{0%{left:-50px;transform:scaleX(1)}49%{transform:scaleX(1)}50%{left:96%;transform:scaleX(-1)}100%{left:-50px;transform:scaleX(-1)}}
+  .boat{position:absolute;bottom:16%;font-size:44px;animation:sail 20s linear infinite}
+  @keyframes sail{0%{left:-70px}100%{left:105%}}
+  .caption{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);width:88%;text-align:center;background:rgba(6,40,36,.78);padding:12px 18px;border-radius:12px;font-size:clamp(15px,2.4vw,21px);line-height:1.5;transition:opacity .6s}
+  .controls{margin:18px;display:flex;gap:10px}
+  button{background:#1e9e7a;color:#fff;border:0;padding:10px 22px;border-radius:24px;font-size:16px;cursor:pointer}
+  button:hover{background:#157a5e}
+  footer{opacity:.65;font-size:13px;margin-bottom:24px}
+</style>
+</head>
+<body>
+<h1>🌊 Choto Nodir Golpo</h1>
+<p class="sub">The Story of a Little River — an animated story by Redoan Rakib Mugdho</p>
+<div class="stage">
+  <div class="sun"></div>
+  <div class="cloud" style="top:10%"></div>
+  <div class="cloud" style="top:20%;animation-delay:-9s;transform:scale(.7)"></div>
+  <div class="hill a"></div><div class="hill b"></div>
+  <div class="tree">🌳</div>
+  <div class="bird">🕊️</div>
+  <div class="river"></div>
+  <div class="boat">⛵</div>
+  <div class="fish">🐟</div>
+  <div class="caption" id="cap"></div>
+</div>
+<div class="controls">
+  <button onclick="prev()">⏮ Prev</button>
+  <button id="playBtn" onclick="toggle()">⏸ Pause</button>
+  <button onclick="next()">Next ⏭</button>
+</div>
+<footer>Built with HTML, CSS &amp; JavaScript · Hosted on GitHub Pages</footer>
+<script>
+const scenes=[
+ "Ek chilo ek choto nodi. Tar pani chilo porishkar, ar pare chilo sobuj gach. 🌳",
+ "Protidin sokale surjo uthle pakhira gan gaito, ar machera panite khelto. 🐟",
+ "Ekdin manush nodite moyla felte shuru korlo. Pani holo ghola, machera hariye gelo. 😔",
+ "Choto meye Rina bollo — 'Nodi amader bondhu. Amra take bachabo!' 💪",
+ "Gramer sobai mile nodi porishkar korlo, pare notun gach lagalo. 🌱",
+ "Kichudin pore machera fire elo, pakhira abar gan gailo. Nodi abar hese uthlo. 🌊✨",
+ "Moral: Prokriti ke jotno korle, prokriti amader jotno kore. 💚"
+];
+let i=0,playing=true,timer;
+const cap=document.getElementById('cap');
+function show(){cap.style.opacity=0;setTimeout(()=>{cap.textContent=scenes[i];cap.style.opacity=1},350)}
+function next(){i=(i+1)%scenes.length;show();restart()}
+function prev(){i=(i-1+scenes.length)%scenes.length;show();restart()}
+function restart(){clearInterval(timer);if(playing)timer=setInterval(next,4500)}
+function toggle(){playing=!playing;document.getElementById('playBtn').textContent=playing?'⏸ Pause':'▶ Play';restart()}
+show();restart();
+</script>
+</body>
+</html>
